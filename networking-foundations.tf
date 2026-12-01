@@ -30,7 +30,9 @@ module "vpc" {
   public_subnets = local.public_subnets
 }
 
-module "security_group" {
+################ Public Resources ##################
+
+module "public_security_group" {
   source = "./modules/security-group"
   sg_name = "nwt-fd"
   vpc_id = module.vpc.vpc_id
@@ -55,7 +57,35 @@ module "public_instance_launch_template" {
   subnet_id = module.vpc.public_subnet_ids[0]
 }
 
-module "instance" {
+module "public_instance" {
+  source = "./modules/instance"
+  launch_template_id = module.public_instance_launch_template.launch_template_id
+  launch_template_version = "1"
+}
+
+
+################ Private Resources ##################
+##### Further example of how public instance can access private instances using bastion host ########
+
+// SSH ACCESS and ACCESS INBOUND FROM PUBLIC SECURITY GROUP
+module "private_security_group" {
+  source = "./modules/security-group"
+  sg_name = "private-nwt-fd"
+  vpc_id = module.vpc.vpc_id
+  ingress_ip_protocol = "tcp"
+  ingress_from_port = 22
+  ingress_to_port = 22
+  ingress_referenced_security_group_id = module.public_security_group.security_group_id
+}
+
+module "private_instance_launch_template" {
+  source = "./modules/launch-template"
+  template_name = "private-nwt-fd"
+  sg_id = module.security_group.security_group_id
+  subnet_id = module.vpc.private_subnet_ids[0]
+}
+
+module "private_instance" {
   source = "./modules/instance"
   launch_template_id = module.public_instance_launch_template.launch_template_id
   launch_template_version = "1"

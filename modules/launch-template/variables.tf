@@ -23,4 +23,5 @@ variable "subnet_id" {
 variable "enable_public_ip" {
   description = " Enable Public IP"
   type = bool
+  default = false
 }
