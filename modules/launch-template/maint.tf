@@ -28,7 +28,7 @@ resource "aws_launch_template" "instance_template" {
 
   image_id = data.aws_ami.image.id
   instance_type = "t3.micro"
-  user_data = base64encode(var.user_data)
+  user_data = var.user_data != null ? base64encode(var.user_data) : null
 
   network_interfaces {
     associate_public_ip_address = var.enable_public_ip
