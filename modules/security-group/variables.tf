@@ -11,7 +11,7 @@ variable "vpc_id" {
 variable "ingress_cidr" {
     type = string
     description = "CIDR for IPV4"
-    default =  "0.0.0.0/0"
+    default =  null
 }
 
 variable "ingress_referenced_security_group_id" {

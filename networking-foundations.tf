@@ -39,6 +39,7 @@ module "public_security_group" {
   ingress_ip_protocol = "tcp"
   ingress_from_port = 22
   ingress_to_port = 22
+  ingress_cidr = "0.0.0.0/0"
 }
 
 module "public_instance_launch_template" {
