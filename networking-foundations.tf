@@ -1,10 +1,12 @@
 #################################################################################################################
 #### This is file demostrates networking foundations in  AWS services #########
-#### Connectivity - VPC, Subnets
+#### Connectivity - VPC, Subnets, IGW
 #### To run this on AWS, Just remove the comments !!!
 ###################################################################################################################
 
 
+
+# NOTE a subnet is considered public if its route table has a direct route to an internet gateway (IGW).
 
 
 data "aws_availability_zones" "az" {}
@@ -22,6 +24,12 @@ locals {
  
 }
 
+
+module "igw" {
+  source = "./modules/igw"
+  vpc_id = module.vpc.vpc_id
+  igw_name = "nwf"
+}
 
 module "vpc" {
   source = "./modules/vpc"
