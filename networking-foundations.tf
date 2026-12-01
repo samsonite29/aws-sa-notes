@@ -53,7 +53,7 @@ module "public_instance_launch_template" {
     systemctl enable httpd
     echo "<h1> From Foundations with love & $(hostname -f)</h1> with love" > /var/www/html/index.html
   EOF
-  sg_id = module.security_group.security_group_id
+  sg_id = module.public_security_group.security_group_id
   subnet_id = module.vpc.public_subnet_ids[0]
 }
 
@@ -81,12 +81,12 @@ module "private_security_group" {
 module "private_instance_launch_template" {
   source = "./modules/launch-template"
   template_name = "private-nwt-fd"
-  sg_id = module.security_group.security_group_id
+  sg_id = module.private_security_group.security_group_id
   subnet_id = module.vpc.private_subnet_ids[0]
 }
 
 module "private_instance" {
   source = "./modules/instance"
-  launch_template_id = module.public_instance_launch_template.launch_template_id
+  launch_template_id = module.private_instance_launch_template.launch_template_id
   launch_template_version = "1"
 }
