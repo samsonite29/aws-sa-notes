@@ -12,6 +12,15 @@ resource "aws_vpc" "main" {
 #   cidr_block = "10.1.0.0/16"
 # }
 
+resource "aws_internet_gateway" "gw" {
+  vpc_id = aws_vpc.main.id
+
+  tags = {
+    Name = var.vpc_name
+  }
+}
+
+
 resource "aws_subnet" "private" {
   for_each = var.private_subnets
   vpc_id     = aws_vpc.main.id
@@ -41,6 +50,13 @@ resource "aws_route_table" "public_route_table" {
   tags = {
     Name = "PublicRouteTable"
   }
+}
+
+resource "aws_route" "public_route_entry" {
+  route_table_id              = aws_route_table.public_route_table.id
+  // from any IP should be routed to public IGW. Send traffic to internet gateway
+  destination_cidr_block = "0.0.0.0/0"
+  gateway_id = aws_internet_gateway.gw.id
 }
 
 resource "aws_route_table" "private_route_table" {
