@@ -28,6 +28,7 @@ resource "aws_launch_template" "instance_template" {
 
   image_id = data.aws_ami.image.id
   instance_type = "t3.micro"
+  key_name = var.key_pair_name
   user_data = var.user_data != null ? base64encode(var.user_data) : null
 
   network_interfaces {

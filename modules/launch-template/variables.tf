@@ -25,3 +25,9 @@ variable "enable_public_ip" {
   type = bool
   default = false
 }
+
+variable "key_pair_name" {
+  description = "The name of the key pair"
+  type = string
+  default = null
+}
