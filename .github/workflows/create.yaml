@@ -44,6 +44,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: deployer-ssh-key
-          path: "**/deployer-key.pem"
+          path: "**/*.pem"
           retention-days: 1
           if-no-files-found: ignore
