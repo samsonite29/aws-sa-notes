@@ -41,15 +41,6 @@ data "aws_network_acls" "default_nacl" {
 // rule 2 = 30
 // 30 would be priortized
 // deny http traffic coming to my subnet
-# resource "aws_network_acl_rule" "http_inbound_rule" {
-#   network_acl_id = data.aws_network_acls.default_nacl.ids[0]
-#   rule_number    = 80
-#   protocol       = "tcp"
-#   rule_action    = "deny"
-#   cidr_block     = "0.0.0.0/0"
-#   from_port      = 80
-#   to_port        = 80
-# }
 
 resource "aws_network_acl_rule" "http_inbound_rule" {
   network_acl_id = data.aws_network_acls.default_nacl.ids[0]
