@@ -9,6 +9,10 @@ variable "nat_gw_id" {
   description = "NAT GW Id"
   default = null
 }
+variable "enable_nat_gateway" {
+  type    = bool
+  default = false
+}
 
 variable "private_subnets" {
   type = map(object({

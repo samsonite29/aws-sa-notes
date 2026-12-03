@@ -68,8 +68,8 @@ resource "aws_route_table" "private_route_table" {
 }
 
 resource "aws_route" "private_route_entry_nat_gw" {
-  count         = var.nat_gw_id != null ? 1 : 0
-  route_table_id              = aws_route_table.private_route_table.id
+  count         = var.enable_nat_gateway ? 1 : 0
+  route_table_id = aws_route_table.private_route_table.id
   // from any IP should be routed to public NAT GATEWAY(OUTBOUND FROM Private Subnet)
   destination_cidr_block = "0.0.0.0/0"
   nat_gateway_id = var.nat_gw_id
