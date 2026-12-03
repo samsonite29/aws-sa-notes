@@ -24,7 +24,7 @@ locals {
 module "natgw" {
   source = "./modules/nat"
   name = "nwt-fd"
-  subnet_id = [module.vpc.public_subnet_ids[0]]
+  subnet_id = module.vpc.public_subnet_ids[0]
 }
 
 module "vpc" {
