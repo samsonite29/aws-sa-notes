@@ -32,6 +32,7 @@ module "vpc" {
   private_subnets = local.private_subnets
   public_subnets = local.public_subnets
   nat_gw_id = module.natgw.nat_gw_id
+  enable_nat_gateway = true
 }
 
 # ################ Public Resources ##################
