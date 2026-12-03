@@ -28,6 +28,25 @@ module "vpc" {
   public_subnets = local.public_subnets
 }
 
+data "aws_network_acls" "network_acls" {
+  vpc_id = module.vpc.vpc_id
+}
+
+// remember the lower the rule_number the more power of importance it has e.g 
+// rule 1 = 80
+// rule 2 = 30
+// 30 would be priortized
+// deny http traffic coming to my subnet
+resource "aws_network_acl_rule" "http_inbound_rule" {
+  network_acl_id = aws_network_acl.network_acls.id
+  rule_number    = 80
+  protocol       = "tcp"
+  rule_action    = "deny"
+  cidr_block     = "0.0.0.0/0"
+  from_port      = 80
+  to_port        = 80
+}
+
 # ################ Public Resources ##################
 
 module "public_security_group" {
