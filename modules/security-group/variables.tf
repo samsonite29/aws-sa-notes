@@ -14,11 +14,25 @@ variable "ingress_cidr" {
     default =  null
 }
 
-variable "ingress_referenced_security_group_id" {
+variable "http_referenced_security_group_id" {
     type = string
-    description = "Reference Security Group Id"
+    description = "HTTP Reference Security Group Id"
     default = null
 }
+
+variable "https_referenced_security_group_id" {
+    type = string
+    description = "HTTPs Reference Security Group Id"
+    default = null
+}
+
+
+variable "ssh_referenced_security_group_id" {
+    type = string
+    description = "SSH Reference Security Group Id"
+    default = null
+}
+
 
 variable "ingress_from_port" {
     type = number
@@ -66,4 +80,22 @@ variable "egress_cidr" {
     type = string
     description = "CIDR for IPV4 Egress"
     default =  "0.0.0.0/0"
+}
+
+variable "enable_http" {
+  type        = bool
+  description = "Set to true to enable HTTP ingress"
+  default     = false
+}
+
+variable "enable_https" {
+  type        = bool
+  description = "Set to true to enable HTTPs ingress"
+  default     = false
+}
+
+variable "enable_ssh" {
+  type        = bool
+  description = "Set to true to enable SSH ingress"
+  default     = false
 }
