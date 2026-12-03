@@ -49,7 +49,7 @@ module "public_instance_launch_template" {
     systemctl start httpd
     systemctl enable httpd
     AUTO_ID=$(cat /proc/sys/kernel/random/uuid)
-    echo "<h1> From Foundations with love ID-${AUTO_ID}  $(hostname -f)</h1> with love" > /var/www/html/index.html
+    echo "<h1> From Foundations with love ID-$${AUTO_ID}  $(hostname -f)</h1> with love" > /var/www/html/index.html
   EOF
   sg_id = module.public_security_group.security_group_id
   subnet_id = module.vpc.public_subnet_ids[0]

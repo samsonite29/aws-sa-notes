@@ -10,6 +10,7 @@
 locals {
   ingress_rules = {
     http = {
+      enabled                      = var.enable_http
       description                  = "Allow HTTP"
       from_port                    = 80
       to_port                      = 80
@@ -18,6 +19,7 @@ locals {
       referenced_security_group_id = var.http_referenced_security_group_id
     }
     https = {
+      enabled                      = var.enable_https
       description                  = "Allow HTTPS"
       from_port                    = 443
       to_port                      = 443
@@ -26,6 +28,7 @@ locals {
       referenced_security_group_id = var.https_referenced_security_group_id
     }
     ssh = {
+      enabled                      = var.enable_ssh
       description                  = "Allow SSH"
       from_port                    = 22
       to_port                      = 22
