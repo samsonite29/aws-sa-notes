@@ -28,8 +28,12 @@ module "vpc" {
   public_subnets = local.public_subnets
 }
 
-data "aws_network_acls" "network_acls" {
+data "aws_network_acls" "default_nacl" {
   vpc_id = module.vpc.vpc_id
+  filter {
+    name   = "default"
+    values = ["true"]
+  }
 }
 
 // remember the lower the rule_number the more power of importance it has e.g 
@@ -38,7 +42,7 @@ data "aws_network_acls" "network_acls" {
 // 30 would be priortized
 // deny http traffic coming to my subnet
 resource "aws_network_acl_rule" "http_inbound_rule" {
-  network_acl_id = data.aws_network_acls.network_acls.id[1]
+  network_acl_id = data.aws_network_acls.network_acls.ids[1]
   rule_number    = 80
   protocol       = "tcp"
   rule_action    = "deny"
