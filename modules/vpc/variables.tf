@@ -4,6 +4,11 @@ variable "vpc_name" {
   description = "Name of the VPC"
 }
 
+variable "nat_gw_id" {
+  type = string
+  description = "NAT GW Id"
+  default = null
+}
 
 variable "private_subnets" {
   type = map(object({
