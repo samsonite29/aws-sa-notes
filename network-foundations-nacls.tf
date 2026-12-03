@@ -35,7 +35,7 @@ module "public_security_group" {
   sg_name = "nwt-fd"
   vpc_id = module.vpc.vpc_id
   enable_http = true
-  enable_https = true
+  enable_ssh = true
 }
 
 module "public_instance_launch_template" {
